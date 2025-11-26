@@ -1,0 +1,29 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Node.js services
+  - job_name: 'microservices'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets:
+        - 'user-service:3000'
+        - 'product-service:3000'
+        - 'order-service:3000'
+        labels:
+          environment: 'development'
+
+  # Infrastructure services
+  - job_name: 'infrastructure'
+    static_configs:
+      - targets:
+        - 'postgres:5432'
+        - 'redis:6379'
+        - 'rabbitmq:15672'
+
